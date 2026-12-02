@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>智能旅行规划助手 · 海报</title>
+<style>
+  :root {
+    --ink: #05070f;
+    --ink-2: #0a1020;
+    --cyan: #22d3ee;
+    --violet: #8b5cf6;
+    --pink: #f43f5e;
+    --lime: #a3e635;
+    --text: #eef2ff;
+    --muted: #93a4c8;
+    --line: rgba(255, 255, 255, 0.1);
+    --card: rgba(255, 255, 255, 0.045);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #02040a;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    font-family: "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .poster {
+    position: relative;
+    width: 1080px;
+    height: 1620px;
+    overflow: hidden;
+    background:
+      radial-gradient(1100px 700px at 78% -8%, rgba(139, 92, 246, 0.42), transparent 62%),
+      radial-gradient(900px 620px at 8% 12%, rgba(34, 211, 238, 0.26), transparent 60%),
+      radial-gradient(1000px 800px at 88% 88%, rgba(244, 63, 94, 0.28), transparent 62%),
+      linear-gradient(168deg, #070c1a 0%, #05070f 46%, #05060d 100%);
+    padding: 68px 72px 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 网格底纹 */
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(120% 90% at 50% 0%, #000 20%, transparent 82%);
+    pointer-events: none;
+  }
+
+  /* 斜向光束 */
+  .streak {
+    position: absolute;
+    width: 1500px;
+    height: 200px;
+    right: -520px;
+    top: 300px;
+    background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.16), transparent);
+    transform: rotate(-26deg);
+    filter: blur(28px);
+    pointer-events: none;
+  }
+
+  /* HUD 四角 */
+  .corner {
+    position: absolute;
+    width: 46px;
+    height: 46px;
+    border: 2px solid rgba(34, 211, 238, 0.55);
+    pointer-events: none;
+  }
+  .c-tl { top: 26px; left: 26px; border-right: 0; border-bottom: 0; }
+  .c-tr { top: 26px; right: 26px; border-left: 0; border-bottom: 0; }
+  .c-bl { bottom: 26px; left: 26px; border-right: 0; border-top: 0; }
+  .c-br { bottom: 26px; right: 26px; border-left: 0; border-top: 0; }
+
+  /* ---------- 顶部 ---------- */
+  .top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 46px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    border-radius: 999px;
+    background: rgba(34, 211, 238, 0.09);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    color: #9fe9f7;
+    box-shadow: 0 0 34px rgba(34, 211, 238, 0.24), inset 0 0 22px rgba(34, 211, 238, 0.08);
+  }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--lime);
+    box-shadow: 0 0 14px var(--lime);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 19px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .mark i {
+    display: block;
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    background: conic-gradient(from 200deg, var(--cyan), var(--violet), var(--pink), var(--cyan));
+    box-shadow: 0 0 26px rgba(139, 92, 246, 0.55);
+  }
+
+  /* ---------- 标题 ---------- */
+  .title-block { position: relative; margin-bottom: 34px; }
+
+  h1 {
+    font-size: 118px;
+    line-height: 1.02;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    background: linear-gradient(96deg, #ffffff 0%, #a5f3fc 26%, #c4b5fd 58%, #fda4af 88%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 26px rgba(139, 92, 246, 0.34));
+  }
+
+  .en {
+    margin-top: 18px;
+    font-size: 25px;
+    letter-spacing: 0.42em;
+    font-weight: 700;
+    color: rgba(147, 164, 200, 0.9);
+  }
+
+  .tagline {
+    margin-top: 30px;
+    font-size: 31px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: #dbe4ff;
+    white-space: nowrap;
+  }
+  .tagline b {
+    background: linear-gradient(90deg, var(--cyan), var(--lime));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* ---------- 路线图 ---------- */
+  .route {
+    position: relative;
+    height: 250px;
+    margin: 26px 0 40px;
+    border-radius: 26px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(560px 220px at 20% 120%, rgba(34, 211, 238, 0.16), transparent 70%),
+      radial-gradient(520px 200px at 88% -10%, rgba(244, 63, 94, 0.16), transparent 70%),
+      rgba(255, 255, 255, 0.028);
+    overflow: hidden;
+  }
+  .route svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .dash { animation: dash 5s linear infinite; }
+  @keyframes dash { to { stroke-dashoffset: -80; } }
+
+  .route-label {
+    position: absolute;
+    left: 30px; top: 24px;
+    font-size: 17px;
+    letter-spacing: 0.26em;
+    font-weight: 800;
+    color: rgba(34, 211, 238, 0.85);
+  }
+
+  /* ---------- 区块标题 ---------- */
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+  .sec-head h2 {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+  .sec-head span {
+    font-size: 16px;
+    letter-spacing: 0.28em;
+    color: rgba(147, 164, 200, 0.75);
+    font-weight: 700;
+  }
+
+  /* ---------- 四层架构 ---------- */
+  .layers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 42px;
+  }
+  .layer {
+    position: relative;
+    padding: 24px 20px 26px;
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    overflow: hidden;
+  }
+  .layer::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+  }
+  .layer:nth-child(2)::before { background: linear-gradient(90deg, var(--violet), var(--pink)); }
+  .layer:nth-child(3)::before { background: linear-gradient(90deg, var(--pink), #fb923c); }
+  .layer:nth-child(4)::before { background: linear-gradient(90deg, var(--lime), var(--cyan)); }
+
+  .layer em {
+    font-style: normal;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    color: rgba(147, 164, 200, 0.7);
+  }
+  .layer h3 {
+    margin: 11px 0 12px;
+    font-size: 27px;
+    font-weight: 900;
+  }
+  .layer p {
+    font-size: 17px;
+    line-height: 1.65;
+    color: #a9b8d8;
+  }
+
+  /* ---------- 流水线 ---------- */
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .node {
+    flex: 1;
+    text-align: center;
+    padding: 18px 8px;
+    border-radius: 14px;
+    border: 1px solid rgba(139, 92, 246, 0.42);
+    background: rgba(139, 92, 246, 0.13);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: inset 0 0 24px rgba(139, 92, 246, 0.16);
+  }
+  .node small {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: rgba(147, 164, 200, 0.85);
+  }
+  .arrow { color: rgba(34, 211, 238, 0.75); font-size: 22px; font-weight: 900; }
+
+  .loop {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    padding: 12px 20px;
+    border-left: 3px solid var(--pink);
+    background: linear-gradient(90deg, rgba(244, 63, 94, 0.13), transparent 72%);
+    border-radius: 0 12px 12px 0;
+    font-size: 17px;
+    color: #ffb3c1;
+    font-weight: 700;
+  }
+
+  /* ---------- 数据 ---------- */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 38px;
+  }
+  .metric {
+    padding: 22px 18px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+    text-align: center;
+  }
+  .metric b {
+    display: block;
+    font-size: 46px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--cyan), var(--lime));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .metric:nth-child(2) b { background: linear-gradient(90deg, #a5f3fc, #c4b5fd); -webkit-background-clip: text; background-clip: text; }
+  .metric:nth-child(3) b { background: linear-gradient(90deg, #c4b5fd, #fda4af); -webkit-background-clip: text; background-clip: text; }
+  .metric:nth-child(4) b { background: linear-gradient(90deg, #fda4af, #fbbf24); -webkit-background-clip: text; background-clip: text; }
+  .metric span {
+    display: block;
+    margin-top: 10px;
+    font-size: 16px;
+    color: #a9b8d8;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+
+  /* ---------- 技术栈 ---------- */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+  .chip {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 17px;
+    font-weight: 700;
+    color: #cfdcff;
+  }
+
+  /* ---------- 页脚 ---------- */
+  .footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 26px 0 34px;
+    border-top: 1px solid var(--line);
+    font-size: 17px;
+    letter-spacing: 0.12em;
+    color: rgba(147, 164, 200, 0.8);
+    font-weight: 700;
+  }
+  .footer b { color: #9fe9f7; }
+
+  @media print {
+    @page { size: 1080px 1620px; margin: 0; }
+    body { padding: 0; background: #02040a; }
+    .poster { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="grid"></div>
+  <div class="streak"></div>
+  <div class="corner c-tl"></div>
+  <div class="corner c-tr"></div>
+  <div class="corner c-bl"></div>
+  <div class="corner c-br"></div>
+
+  <div class="top">
+    <div class="badge"><span class="dot"></span>HACKATHON 2026 · AI TRAVEL</div>
+    <div class="mark"><i></i>TRAVEL&nbsp;GUIDE</div>
+  </div>
+
+  <div class="title-block">
+    <h1>智能旅行<br />规划助手</h1>
+    <div class="en">SMART TRAVEL PLANNER</div>
+    <p class="tagline">一句话需求 → 一份<b>可执行 · 可编辑 · 可分享</b>的行程</p>
+  </div>
+
+  <div class="route">
+    <span class="route-label">ROUTE PREVIEW</span>
+    <svg viewBox="0 0 936 250" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#22d3ee" />
+          <stop offset="52%" stop-color="#8b5cf6" />
+          <stop offset="100%" stop-color="#f43f5e" />
+        </linearGradient>
+        <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="7" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <path d="M90 176 C 250 60, 360 214, 500 118 S 760 40, 848 128"
+            fill="none" stroke="url(#g1)" stroke-width="4"
+            stroke-linecap="round" stroke-dasharray="14 12" class="dash" filter="url(#glow)" />
+      <g fill="#05070f" stroke="url(#g1)" stroke-width="4" filter="url(#glow)">
+        <circle cx="90" cy="176" r="15" />
+        <circle cx="330" cy="150" r="15" />
+        <circle cx="560" cy="104" r="15" />
+        <circle cx="848" cy="128" r="15" />
+      </g>
+      <g fill="#e8f6ff" font-size="15" font-weight="800" font-family="sans-serif">
+        <text x="76" y="216">D1</text>
+        <text x="316" y="190">D2</text>
+        <text x="546" y="144">D3</text>
+        <text x="834" y="168">D4</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="sec-head">
+    <h2>四层架构</h2>
+    <span>ARCHITECTURE</span>
+  </div>
+  <div class="layers">
+    <div class="layer">
+      <em>01 / FRONTEND</em>
+      <h3>前端层</h3>
+      <p>Vue 3 + TS，表单输入、行程展示、地图可视化，SSE 实时进度</p>
+    </div>
+    <div class="layer">
+      <em>02 / BACKEND</em>
+      <h3>后端层</h3>
+      <p>FastAPI 路由与参数校验，编排、持久化、限流与权限收口</p>
+    </div>
+    <div class="layer">
+      <em>03 / AGENTS</em>
+      <h3>智能体层</h3>
+      <p>4 个专职 Agent 分工协作，任务分解、工具调用、结果整合</p>
+    </div>
+    <div class="layer">
+      <em>04 / SERVICES</em>
+      <h3>外部服务层</h3>
+      <p>高德地图、Unsplash、LLM，统一抽象，可替换、可降级</p>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>生成流水线</h2>
+    <span>AGENT PIPELINE</span>
+  </div>
+  <div class="flow">
+    <div class="node">需求理解<small>REQUIREMENT</small></div>
+    <span class="arrow">→</span>
+    <div class="node">POI 检索<small>REACT</small></div>
+    <span class="arrow">→</span>
+    <div class="node">行程编排<small>PLAN &amp; SOLVE</small></div>
+    <span class="arrow">→</span>
+    <div class="node">预算评审<small>REFLECTION</small></div>
+  </div>
+  <div class="loop">↺ 超预算 / 赶路 / 开放时间冲突 → 自动打回重排，最多 2 轮</div>
+
+  <div class="metrics">
+    <div class="metric"><b>4</b><span>专职 Agent</span></div>
+    <div class="metric"><b>68</b><span>后端测试用例</span></div>
+    <div class="metric"><b>1.5s</b><span>编辑到重算</span></div>
+    <div class="metric"><b>95%</b><span>生成成功率</span></div>
+  </div>
+
+  <div class="chips">
+    <span class="chip">Vue 3</span>
+    <span class="chip">TypeScript</span>
+    <span class="chip">Element Plus</span>
+    <span class="chip">Pinia</span>
+    <span class="chip">FastAPI</span>
+    <span class="chip">Pydantic</span>
+    <span class="chip">SQLAlchemy</span>
+    <span class="chip">HelloAgents</span>
+    <span class="chip">高德地图 API</span>
+    <span class="chip">Unsplash</span>
+    <span class="chip">SSE</span>
+    <span class="chip">vue-i18n</span>
+  </div>
+
+  <div class="footer">
+    <span>真实 POI · 可溯源预算 · 版本乐观锁 · 多人协作</span>
+    <span><b>Vue 3 + FastAPI + Multi-Agent</b></span>
+  </div>
+</div>
+</body>
+</html>

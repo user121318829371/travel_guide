@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[project]
+name = "travel-guide-api"
+version = "0.1.0"
+description = "Intelligent travel planning assistant — backend API"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "MIT"
+authors = [{ name = "Travel Guide Team" }]
+dependencies = [
+    "fastapi==0.115.0",
+    "uvicorn[standard]==0.30.6",
+    "pydantic==2.9.2",
+    "pydantic-settings==2.5.2",
+    "python-multipart==0.0.12",
+
+    # DB / Cache
+    "sqlalchemy[asyncio]==2.0.35",
+    "aiosqlite==0.20.0",
+    "asyncpg==0.30.0",
+    "redis[hiredis]==5.1.0",
+    "alembic==1.13.3",
+
+    # HTTP
+    "httpx==0.27.2",
+    "tenacity==9.0.0",
+
+    # LLM / Agent (HelloAgents 若未发布到 PyPI，后续按实际包名调整)
+    # "hello-agents==x.y.z",
+
+    # Observability
+    "structlog==24.4.0",
+
+    # Dev / Test
+    "pytest==8.3.3",
+    "pytest-asyncio==0.24.0",
+    "respx==0.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff==0.6.9",
+    "mypy==1.13.0",
+    "httpx==0.27.2",  # for contract tests
+    "openapi-spec-validator==0.7.1",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true

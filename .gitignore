@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+
+# 数据库 / 本地数据（可能含真实数据，不入库）
+*.db
+*.sqlite
+*.sqlite3
+
+# Node
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+*.local
+
+# TS/JS 编译产物（tsc、vue-tsc 误输出到源码目录；源码以 .ts / .vue 为准）
+frontend/src/**/*.js
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# Env / secrets：真实密钥一律不入库，仅保留占位模板
+.env
+.env.*
+!**/.env.example
+# 前端构建变量（仅公开变量与占位值，不含密钥）
+!frontend/.env.development
+!frontend/.env.production
+
+# 运行时产物
+.screenshots/
+logs/
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

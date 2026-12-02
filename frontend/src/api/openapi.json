@@ -1,0 +1,2461 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Travel Guide API",
+    "description": "智能旅行规划助手 — 后端 API（v1.0 开发文档见仓库根目录）",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/itineraries": {
+      "get": {
+        "tags": [
+          "v1",
+          "itineraries"
+        ],
+        "summary": "按归属列出历史行程（M5，X-Device-Id）",
+        "operationId": "list_itineraries_api_v1_itineraries_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ItinerarySummary"
+                  },
+                  "type": "array",
+                  "title": "Response List Itineraries Api V1 Itineraries Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "v1",
+          "itineraries"
+        ],
+        "summary": "创建行程生成任务",
+        "operationId": "create_itinerary_api_v1_itineraries_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TravelRequest-Input"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskAccepted"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/itineraries/{task_id}/stream": {
+      "get": {
+        "tags": [
+          "v1",
+          "itineraries"
+        ],
+        "summary": "订阅生成进度（SSE）",
+        "operationId": "stream_itinerary_api_v1_itineraries__task_id__stream_get",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Task Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/itineraries/{itinerary_id}": {
+      "get": {
+        "tags": [
+          "v1",
+          "itineraries"
+        ],
+        "summary": "获取行程",
+        "operationId": "get_itinerary_api_v1_itineraries__itinerary_id__get",
+        "parameters": [
+          {
+            "name": "itinerary_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Itinerary Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Itinerary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "v1",
+          "itineraries"
+        ],
+        "summary": "应用行程编辑（增/删/移/改）",
+        "operationId": "patch_itinerary_api_v1_itineraries__itinerary_id__patch",
+        "parameters": [
+          {
+            "name": "itinerary_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Itinerary Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ItineraryPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Itinerary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/itineraries/{itinerary_id}/static-map": {
+      "get": {
+        "tags": [
+          "v1",
+          "itineraries"
+        ],
+        "summary": "导出用静态地图（PNG 代理 / SVG 兜底）",
+        "operationId": "get_static_map_api_v1_itineraries__itinerary_id__static_map_get",
+        "parameters": [
+          {
+            "name": "itinerary_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Itinerary Id"
+            }
+          },
+          {
+            "name": "w",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1200,
+              "minimum": 200,
+              "default": 750,
+              "title": "W"
+            }
+          },
+          {
+            "name": "h",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 900,
+              "minimum": 200,
+              "default": 420,
+              "title": "H"
+            }
+          },
+          {
+            "name": "day_index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "maximum": 20,
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Day Index"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/itineraries/{itinerary_id}/recalculate": {
+      "post": {
+        "tags": [
+          "v1",
+          "itineraries"
+        ],
+        "summary": "重算路线与预算（可选日期范围）",
+        "operationId": "recalculate_itinerary_api_v1_itineraries__itinerary_id__recalculate_post",
+        "parameters": [
+          {
+            "name": "itinerary_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Itinerary Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/RecalculateRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Itinerary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/itineraries/{itinerary_id}/ticket-prices": {
+      "get": {
+        "tags": [
+          "v1",
+          "itineraries"
+        ],
+        "summary": "门票参考价快照（v2：15 分钟缓存，refresh=true 强制刷新）",
+        "operationId": "get_ticket_prices_api_v1_itineraries__itinerary_id__ticket_prices_get",
+        "parameters": [
+          {
+            "name": "itinerary_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Itinerary Id"
+            }
+          },
+          {
+            "name": "refresh",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Refresh"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TicketPriceResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/itineraries/{itinerary_id}/favorite": {
+      "patch": {
+        "tags": [
+          "v1",
+          "itineraries"
+        ],
+        "summary": "切换收藏状态（M5，不改变内容版本）",
+        "operationId": "set_favorite_api_v1_itineraries__itinerary_id__favorite_patch",
+        "parameters": [
+          {
+            "name": "itinerary_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Itinerary Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FavoriteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Itinerary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pois/search": {
+      "get": {
+        "tags": [
+          "v1",
+          "catalog"
+        ],
+        "summary": "POI 搜索代理",
+        "operationId": "search_pois_api_v1_pois_search_get",
+        "parameters": [
+          {
+            "name": "city",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50,
+              "description": "目的地城市",
+              "title": "City"
+            },
+            "description": "目的地城市"
+          },
+          {
+            "name": "keywords",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "description": "关键字，留空返回热门候选",
+              "default": "",
+              "title": "Keywords"
+            },
+            "description": "关键字，留空返回热门候选"
+          },
+          {
+            "name": "types",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "attraction,food,hotel 逗号分隔",
+              "default": "attraction,food",
+              "title": "Types"
+            },
+            "description": "attraction,food,hotel 逗号分隔"
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PoiSearchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/config": {
+      "get": {
+        "tags": [
+          "v1",
+          "catalog"
+        ],
+        "summary": "前端运行时配置",
+        "operationId": "get_config_api_v1_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfigResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/itineraries/{itinerary_id}/share": {
+      "post": {
+        "tags": [
+          "v1",
+          "shares"
+        ],
+        "summary": "创建只读分享链接（同一版本幂等）",
+        "operationId": "create_share_api_v1_itineraries__itinerary_id__share_post",
+        "parameters": [
+          {
+            "name": "itinerary_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Itinerary Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShareResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/shares/{share_id}": {
+      "get": {
+        "tags": [
+          "v1",
+          "shares"
+        ],
+        "summary": "读取分享快照（只读）",
+        "operationId": "get_share_api_v1_shares__share_id__get",
+        "parameters": [
+          {
+            "name": "share_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Share Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Itinerary"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/itineraries/{itinerary_id}/collab-invite": {
+      "post": {
+        "tags": [
+          "v1",
+          "collab"
+        ],
+        "summary": "创建协作邀请链接（所有者，幂等）",
+        "operationId": "create_collab_invite_api_v1_itineraries__itinerary_id__collab_invite_post",
+        "parameters": [
+          {
+            "name": "itinerary_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Itinerary Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollabInviteResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/collab/{token}": {
+      "get": {
+        "tags": [
+          "v1",
+          "collab"
+        ],
+        "summary": "协作邀请公开预览",
+        "operationId": "get_collab_invite_api_v1_collab__token__get",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollabInviteInfo"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/collab/{token}/join": {
+      "post": {
+        "tags": [
+          "v1",
+          "collab"
+        ],
+        "summary": "加入协作（幂等；所有者加入自己行程返回 owner）",
+        "operationId": "join_collab_api_v1_collab__token__join_post",
+        "parameters": [
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Token"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollabJoinResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/itineraries/{itinerary_id}/collaborators": {
+      "get": {
+        "tags": [
+          "v1",
+          "collab"
+        ],
+        "summary": "协作者列表（所有者/协作者可见）",
+        "operationId": "list_collaborators_api_v1_itineraries__itinerary_id__collaborators_get",
+        "parameters": [
+          {
+            "name": "itinerary_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Itinerary Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CollaboratorListResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/itineraries/{itinerary_id}/collaborators/me": {
+      "delete": {
+        "tags": [
+          "v1",
+          "collab"
+        ],
+        "summary": "退出协作（所有者不可退出）",
+        "operationId": "leave_collab_api_v1_itineraries__itinerary_id__collaborators_me_delete",
+        "parameters": [
+          {
+            "name": "itinerary_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Itinerary Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Leave Collab Api V1 Itineraries  Itinerary Id  Collaborators Me Delete"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/healthz": {
+      "get": {
+        "tags": [
+          "v1",
+          "meta"
+        ],
+        "summary": "Healthz",
+        "description": "健康检查。",
+        "operationId": "healthz_api_v1_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/claim": {
+      "post": {
+        "tags": [
+          "v1"
+        ],
+        "summary": "账号迁移：device_id 名下行程迁移到 user_id（ADR-001）",
+        "operationId": "claim_itineraries_api_v1_auth_claim_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClaimRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": " Root Healthz",
+        "operationId": "_root_healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AddOp": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "add"
+            ],
+            "const": "add",
+            "title": "Op",
+            "default": "add"
+          },
+          "day_index": {
+            "type": "integer",
+            "title": "Day Index"
+          },
+          "after_index": {
+            "type": "integer",
+            "title": "After Index"
+          },
+          "poi_id": {
+            "type": "string",
+            "title": "Poi Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day_index",
+          "after_index",
+          "poi_id"
+        ],
+        "title": "AddOp"
+      },
+      "BudgetBreakdown": {
+        "properties": {
+          "tickets": {
+            "type": "string",
+            "title": "Tickets"
+          },
+          "hotels": {
+            "type": "string",
+            "title": "Hotels"
+          },
+          "food": {
+            "type": "string",
+            "title": "Food"
+          },
+          "local_transport": {
+            "type": "string",
+            "title": "Local Transport"
+          },
+          "intercity_transport": {
+            "type": "string",
+            "title": "Intercity Transport",
+            "default": "0"
+          },
+          "total": {
+            "type": "string",
+            "title": "Total"
+          },
+          "per_person": {
+            "type": "string",
+            "title": "Per Person"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency",
+            "default": "CNY"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions",
+            "description": "预算假设说明，如 ['酒店按 4 星 420 元/晚估算，未含实时房价']"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tickets",
+          "hotels",
+          "food",
+          "local_transport",
+          "total",
+          "per_person"
+        ],
+        "title": "BudgetBreakdown"
+      },
+      "ClaimRequest": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Device Id"
+          },
+          "user_id": {
+            "type": "string",
+            "maxLength": 32,
+            "minLength": 1,
+            "title": "User Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "user_id"
+        ],
+        "title": "ClaimRequest",
+        "description": "账号迁移：登录后把 device_id 名下行程迁移到 user_id（开发文档 ADR-001）。"
+      },
+      "ClaimResponse": {
+        "properties": {
+          "migrated": {
+            "type": "integer",
+            "title": "Migrated",
+            "description": "迁移的行程数量"
+          }
+        },
+        "type": "object",
+        "required": [
+          "migrated"
+        ],
+        "title": "ClaimResponse"
+      },
+      "CollabInviteInfo": {
+        "properties": {
+          "itinerary_id": {
+            "type": "string",
+            "title": "Itinerary Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "destination": {
+            "type": "string",
+            "title": "Destination"
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "type": "string",
+            "format": "date",
+            "title": "End Date"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "member_count": {
+            "type": "integer",
+            "title": "Member Count",
+            "description": "当前协作者数量（不含所有者）"
+          }
+        },
+        "type": "object",
+        "required": [
+          "itinerary_id",
+          "title",
+          "destination",
+          "start_date",
+          "end_date",
+          "days",
+          "member_count"
+        ],
+        "title": "CollabInviteInfo",
+        "description": "邀请链接的公开预览（加入页展示，不含完整行程）。"
+      },
+      "CollabInviteResponse": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token"
+          },
+          "invite_url": {
+            "type": "string",
+            "title": "Invite Url",
+            "description": "前端加入协作路由，形如 /collab/{token}"
+          },
+          "itinerary_id": {
+            "type": "string",
+            "title": "Itinerary Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token",
+          "invite_url",
+          "itinerary_id",
+          "created_at"
+        ],
+        "title": "CollabInviteResponse",
+        "description": "协作邀请链接。同一行程幂等：重复创建返回同一 token。"
+      },
+      "CollabJoinResponse": {
+        "properties": {
+          "itinerary_id": {
+            "type": "string",
+            "title": "Itinerary Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "editor"
+            ],
+            "title": "Role",
+            "description": "所有者加入自己行程时为 owner，否则为 editor"
+          }
+        },
+        "type": "object",
+        "required": [
+          "itinerary_id",
+          "title",
+          "role"
+        ],
+        "title": "CollabJoinResponse"
+      },
+      "CollaboratorEntry": {
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "title": "Device Id"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "editor"
+            ],
+            "title": "Role"
+          },
+          "joined_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Joined At",
+            "description": "所有者无加入时间，为 None"
+          }
+        },
+        "type": "object",
+        "required": [
+          "device_id",
+          "role",
+          "joined_at"
+        ],
+        "title": "CollaboratorEntry"
+      },
+      "CollaboratorListResponse": {
+        "properties": {
+          "itinerary_id": {
+            "type": "string",
+            "title": "Itinerary Id"
+          },
+          "members": {
+            "items": {
+              "$ref": "#/components/schemas/CollaboratorEntry"
+            },
+            "type": "array",
+            "title": "Members"
+          }
+        },
+        "type": "object",
+        "required": [
+          "itinerary_id",
+          "members"
+        ],
+        "title": "CollaboratorListResponse"
+      },
+      "ConfigResponse": {
+        "properties": {
+          "map_provider": {
+            "type": "string",
+            "title": "Map Provider"
+          },
+          "coordinate_system": {
+            "type": "string",
+            "enum": [
+              "GCJ02",
+              "WGS84",
+              "BD09"
+            ],
+            "title": "Coordinate System",
+            "default": "GCJ02"
+          },
+          "supported_cities": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Supported Cities"
+          },
+          "amap_js_key": {
+            "type": "string",
+            "title": "Amap Js Key",
+            "default": ""
+          },
+          "amap_security_code": {
+            "type": "string",
+            "title": "Amap Security Code",
+            "default": ""
+          },
+          "editing_enabled": {
+            "type": "boolean",
+            "title": "Editing Enabled",
+            "default": true
+          },
+          "max_day_items": {
+            "type": "integer",
+            "title": "Max Day Items",
+            "default": 12
+          },
+          "route_buffer_min": {
+            "type": "integer",
+            "title": "Route Buffer Min",
+            "default": 10
+          }
+        },
+        "type": "object",
+        "required": [
+          "map_provider",
+          "supported_cities"
+        ],
+        "title": "ConfigResponse",
+        "description": "下发给前端的非敏感配置。\n\n``amap_js_key`` 为空时前端自动降级为内置 SVG 地图（离线开发）。\nJS Key 本身必然暴露在浏览器，生产环境需配合高德控制台域名白名单。"
+      },
+      "DayPlan": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "day_index": {
+            "type": "integer",
+            "title": "Day Index"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ItineraryItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "day_index",
+          "items"
+        ],
+        "title": "DayPlan"
+      },
+      "FavoriteRequest": {
+        "properties": {
+          "favorite": {
+            "type": "boolean",
+            "title": "Favorite"
+          }
+        },
+        "type": "object",
+        "required": [
+          "favorite"
+        ],
+        "title": "FavoriteRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded",
+              "down"
+            ],
+            "title": "Status"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "checks": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Checks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "version",
+          "checks"
+        ],
+        "title": "HealthResponse"
+      },
+      "Itinerary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version",
+            "default": 1
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "description": "MapProvider 实现名（预留 Google/Mapbox）",
+            "default": "amap"
+          },
+          "coordinate_system": {
+            "type": "string",
+            "enum": [
+              "GCJ02",
+              "WGS84",
+              "BD09"
+            ],
+            "title": "Coordinate System",
+            "default": "GCJ02"
+          },
+          "request": {
+            "$ref": "#/components/schemas/TravelRequest-Output"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/DayPlan"
+            },
+            "type": "array",
+            "title": "Days"
+          },
+          "budget": {
+            "$ref": "#/components/schemas/BudgetBreakdown"
+          },
+          "tips": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tips"
+          },
+          "degrade_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Degrade Reason",
+            "description": "若非正常生成，标注降级原因"
+          },
+          "favorite": {
+            "type": "boolean",
+            "title": "Favorite",
+            "description": "是否收藏（M5，收藏列为准，快照镜像）",
+            "default": false
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "request",
+          "title",
+          "days",
+          "budget",
+          "created_at"
+        ],
+        "title": "Itinerary",
+        "description": "完整行程（API 响应 / DB 快照）。"
+      },
+      "ItineraryItem": {
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "title": "Item Id"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "attraction",
+              "food",
+              "hotel",
+              "transit"
+            ],
+            "title": "Type"
+          },
+          "poi": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/POI"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "start_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Time"
+          },
+          "end_time": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Time"
+          },
+          "duration_min": {
+            "type": "integer",
+            "title": "Duration Min",
+            "default": 0
+          },
+          "cost": {
+            "type": "string",
+            "title": "Cost",
+            "default": "0"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "route_from_prev": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RouteLeg"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_id",
+          "type",
+          "title"
+        ],
+        "title": "ItineraryItem"
+      },
+      "ItineraryItemPatch": {
+        "properties": {
+          "start_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Time",
+            "description": "HH:MM"
+          },
+          "duration_min": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 600.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Min"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "poi_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Poi Id",
+            "description": "传入则替换该行程项的 POI"
+          }
+        },
+        "type": "object",
+        "title": "ItineraryItemPatch",
+        "description": "Update 操作的可编辑字段（未传字段保持不变）。"
+      },
+      "ItineraryPatch": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "operations": {
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/AddOp"
+                },
+                {
+                  "$ref": "#/components/schemas/RemoveOp"
+                },
+                {
+                  "$ref": "#/components/schemas/MoveOp"
+                },
+                {
+                  "$ref": "#/components/schemas/UpdateOp"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Operations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "operations"
+        ],
+        "title": "ItineraryPatch"
+      },
+      "ItinerarySummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "destination": {
+            "type": "string",
+            "title": "Destination"
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "type": "string",
+            "format": "date",
+            "title": "End Date"
+          },
+          "days": {
+            "type": "integer",
+            "title": "Days"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "favorite": {
+            "type": "boolean",
+            "title": "Favorite"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "owner",
+              "editor"
+            ],
+            "title": "Role",
+            "default": "owner"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "destination",
+          "start_date",
+          "end_date",
+          "days",
+          "version",
+          "favorite",
+          "created_at"
+        ],
+        "title": "ItinerarySummary",
+        "description": "历史行程列表条目（不含完整日程，避免一次性下发大 JSON）。"
+      },
+      "MoveOp": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "move"
+            ],
+            "const": "move",
+            "title": "Op",
+            "default": "move"
+          },
+          "item_id": {
+            "type": "string",
+            "title": "Item Id"
+          },
+          "to_day_index": {
+            "type": "integer",
+            "title": "To Day Index"
+          },
+          "to_index": {
+            "type": "integer",
+            "title": "To Index"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_id",
+          "to_day_index",
+          "to_index"
+        ],
+        "title": "MoveOp"
+      },
+      "POI": {
+        "properties": {
+          "poi_id": {
+            "type": "string",
+            "title": "Poi Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "type": {
+            "type": "string",
+            "title": "Type",
+            "description": "高德 typecode 归类：attraction / food / hotel"
+          },
+          "lng": {
+            "type": "number",
+            "title": "Lng"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat",
+            "description": "坐标系由 Provider.coordinate_system 决定，v1 为 GCJ-02"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "ticket_price": {
+            "type": "string",
+            "title": "Ticket Price",
+            "default": "0"
+          },
+          "ticket_source": {
+            "type": "string",
+            "enum": [
+              "poi",
+              "estimated",
+              "unknown"
+            ],
+            "title": "Ticket Source",
+            "default": "unknown"
+          },
+          "open_time": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Open Time",
+            "description": "示例：'08:00-18:00'"
+          },
+          "photo_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo Url"
+          },
+          "photo_credit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo Credit",
+            "description": "Unsplash 署名文案（展示用，如 'Photo by X on Unsplash'）"
+          },
+          "photo_credit_link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Photo Credit Link",
+            "description": "Unsplash 作品落地页（含 utm 参数，署名链接必须可点击）"
+          }
+        },
+        "type": "object",
+        "required": [
+          "poi_id",
+          "name",
+          "type",
+          "lng",
+          "lat"
+        ],
+        "title": "POI",
+        "description": "高德 POI 检索结果（快照）。"
+      },
+      "PoiSearchResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/POI"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "PoiSearchResponse"
+      },
+      "RecalculateRequest": {
+        "properties": {
+          "version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Version",
+            "description": "传入时做乐观锁校验"
+          },
+          "day_indexes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Day Indexes",
+            "description": "为空表示全部天数"
+          }
+        },
+        "type": "object",
+        "title": "RecalculateRequest",
+        "description": "重算请求：留空表示全量重算。"
+      },
+      "RemoveOp": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "remove"
+            ],
+            "const": "remove",
+            "title": "Op",
+            "default": "remove"
+          },
+          "day_index": {
+            "type": "integer",
+            "title": "Day Index"
+          },
+          "item_id": {
+            "type": "string",
+            "title": "Item Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day_index",
+          "item_id"
+        ],
+        "title": "RemoveOp"
+      },
+      "RouteLeg": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "walk",
+              "transit",
+              "driving",
+              "taxi",
+              "mixed"
+            ],
+            "title": "Mode"
+          },
+          "distance_m": {
+            "type": "integer",
+            "title": "Distance M"
+          },
+          "duration_min": {
+            "type": "integer",
+            "title": "Duration Min"
+          },
+          "polyline": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "title": "Polyline",
+            "description": "[(lng, lat), ...]，坐标系同 POI"
+          }
+        },
+        "type": "object",
+        "required": [
+          "mode",
+          "distance_m",
+          "duration_min",
+          "polyline"
+        ],
+        "title": "RouteLeg",
+        "description": "两个相邻点位之间的路径。"
+      },
+      "ShareResponse": {
+        "properties": {
+          "share_id": {
+            "type": "string",
+            "title": "Share Id"
+          },
+          "share_url": {
+            "type": "string",
+            "title": "Share Url",
+            "description": "前端只读路由，形如 /s/{share_id}"
+          },
+          "itinerary_id": {
+            "type": "string",
+            "title": "Itinerary Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "read_only": {
+            "type": "boolean",
+            "title": "Read Only",
+            "default": true
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "share_id",
+          "share_url",
+          "itinerary_id",
+          "version",
+          "created_at"
+        ],
+        "title": "ShareResponse",
+        "description": "只读分享短链（开发文档 10.2）。"
+      },
+      "TaskAccepted": {
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "title": "Task Id"
+          },
+          "itinerary_id": {
+            "type": "string",
+            "title": "Itinerary Id"
+          },
+          "stream_url": {
+            "type": "string",
+            "title": "Stream Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "task_id",
+          "itinerary_id",
+          "stream_url"
+        ],
+        "title": "TaskAccepted"
+      },
+      "TicketPriceResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TicketPriceSnapshot"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "cache_ttl_seconds": {
+            "type": "integer",
+            "title": "Cache Ttl Seconds"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer",
+            "description": "合规免责声明，前端必须展示"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "cache_ttl_seconds",
+          "disclaimer"
+        ],
+        "title": "TicketPriceResponse"
+      },
+      "TicketPriceSnapshot": {
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "title": "Item Id",
+            "description": "行程项 ID"
+          },
+          "poi_id": {
+            "type": "string",
+            "title": "Poi Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "reference_price": {
+            "type": "string",
+            "title": "Reference Price",
+            "description": "单人参考价（元）"
+          },
+          "currency": {
+            "type": "string",
+            "title": "Currency",
+            "default": "CNY"
+          },
+          "fetched_at": {
+            "type": "string",
+            "title": "Fetched At",
+            "description": "价格快照时间（ISO8601）"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source",
+            "description": "价格来源标识，如 fixture-ota"
+          },
+          "booking_url": {
+            "type": "string",
+            "title": "Booking Url",
+            "description": "官方预订跳转链接"
+          },
+          "fresh": {
+            "type": "boolean",
+            "title": "Fresh",
+            "description": "本次是否实时拉取（False 表示命中缓存）"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_id",
+          "poi_id",
+          "title",
+          "reference_price",
+          "fetched_at",
+          "source",
+          "booking_url",
+          "fresh"
+        ],
+        "title": "TicketPriceSnapshot",
+        "description": "单个收费景点的门票参考价快照。\n\n合规口径（开发文档 v2 排期）：只展示「参考价 + 快照时间 + 跳转官方页」，\n不承诺实付价格；缓存 15 分钟内有效。"
+      },
+      "TravelRequest-Input": {
+        "properties": {
+          "destination": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Destination",
+            "description": "目的地城市（中文，如'成都'）"
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "type": "string",
+            "format": "date",
+            "title": "End Date"
+          },
+          "travelers": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Travelers",
+            "default": 2
+          },
+          "budget_level": {
+            "type": "string",
+            "enum": [
+              "economy",
+              "comfort",
+              "luxury"
+            ],
+            "title": "Budget Level",
+            "default": "comfort"
+          },
+          "total_budget": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Budget",
+            "description": "人均预算（元），留空则按档位估算"
+          },
+          "preferences": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Preferences",
+            "description": "兴趣标签，从 [自然风光/人文历史/美食/亲子/夜生活/购物/摄影/博物馆/户外运动] 中选"
+          },
+          "pace": {
+            "type": "string",
+            "enum": [
+              "relaxed",
+              "normal",
+              "intense"
+            ],
+            "title": "Pace",
+            "default": "normal"
+          },
+          "transport": {
+            "type": "string",
+            "enum": [
+              "walk",
+              "transit",
+              "driving",
+              "taxi",
+              "mixed"
+            ],
+            "title": "Transport",
+            "default": "mixed"
+          },
+          "hotel_level": {
+            "type": "string",
+            "enum": [
+              "hostel",
+              "3star",
+              "4star",
+              "5star"
+            ],
+            "title": "Hotel Level",
+            "default": "3star"
+          },
+          "dietary": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Dietary",
+            "description": "忌口或饮食偏好，如 ['不吃辣']"
+          },
+          "include_intercity": {
+            "type": "boolean",
+            "title": "Include Intercity",
+            "description": "是否估算往返大交通",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "destination",
+          "start_date",
+          "end_date"
+        ],
+        "title": "TravelRequest",
+        "description": "行程生成请求。"
+      },
+      "TravelRequest-Output": {
+        "properties": {
+          "destination": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Destination",
+            "description": "目的地城市（中文，如'成都'）"
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Start Date"
+          },
+          "end_date": {
+            "type": "string",
+            "format": "date",
+            "title": "End Date"
+          },
+          "travelers": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Travelers",
+            "default": 2
+          },
+          "budget_level": {
+            "type": "string",
+            "enum": [
+              "economy",
+              "comfort",
+              "luxury"
+            ],
+            "title": "Budget Level",
+            "default": "comfort"
+          },
+          "total_budget": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Budget",
+            "description": "人均预算（元），留空则按档位估算"
+          },
+          "preferences": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Preferences",
+            "description": "兴趣标签，从 [自然风光/人文历史/美食/亲子/夜生活/购物/摄影/博物馆/户外运动] 中选"
+          },
+          "pace": {
+            "type": "string",
+            "enum": [
+              "relaxed",
+              "normal",
+              "intense"
+            ],
+            "title": "Pace",
+            "default": "normal"
+          },
+          "transport": {
+            "type": "string",
+            "enum": [
+              "walk",
+              "transit",
+              "driving",
+              "taxi",
+              "mixed"
+            ],
+            "title": "Transport",
+            "default": "mixed"
+          },
+          "hotel_level": {
+            "type": "string",
+            "enum": [
+              "hostel",
+              "3star",
+              "4star",
+              "5star"
+            ],
+            "title": "Hotel Level",
+            "default": "3star"
+          },
+          "dietary": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Dietary",
+            "description": "忌口或饮食偏好，如 ['不吃辣']"
+          },
+          "include_intercity": {
+            "type": "boolean",
+            "title": "Include Intercity",
+            "description": "是否估算往返大交通",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "destination",
+          "start_date",
+          "end_date"
+        ],
+        "title": "TravelRequest",
+        "description": "行程生成请求。"
+      },
+      "UpdateOp": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "update"
+            ],
+            "const": "update",
+            "title": "Op",
+            "default": "update"
+          },
+          "item_id": {
+            "type": "string",
+            "title": "Item Id"
+          },
+          "patch": {
+            "$ref": "#/components/schemas/ItineraryItemPatch"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item_id",
+          "patch"
+        ],
+        "title": "UpdateOp"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

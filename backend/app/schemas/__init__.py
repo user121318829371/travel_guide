@@ -1,0 +1,81 @@
+"""接口契约的唯一来源。
+
+下游：
+- FastAPI 路由直接 import 此模块作为请求/响应模型。
+- ``scripts/export_openapi.py`` 基于此模块生成 openapi.json。
+- 前端 ``openapi-typescript`` 消费 openapi.json 自动生成 TypeScript 类型。
+
+约定：本模块**只放 Pydantic 模型**，不含任何业务逻辑、网络请求或 ORM 依赖。
+"""
+
+from .itinerary import (
+    AddOp,
+    BudgetBreakdown,
+    ClaimRequest,
+    ClaimResponse,
+    CollabInviteInfo,
+    CollabInviteResponse,
+    CollabJoinResponse,
+    CollabRole,
+    CollaboratorEntry,
+    CollaboratorListResponse,
+    ConfigResponse,
+    DayPlan,
+    EditOperation,
+    FavoriteRequest,
+    HealthResponse,
+    Itinerary,
+    ItineraryItem,
+    ItineraryItemPatch,
+    ItineraryPatch,
+    ItinerarySummary,
+    MoveOp,
+    POI,
+    PoiSearchResponse,
+    RecalculateRequest,
+    RemoveOp,
+    RouteLeg,
+    SSEEvent,
+    ShareResponse,
+    TaskAccepted,
+    TicketPriceResponse,
+    TicketPriceSnapshot,
+    TravelRequest,
+    UpdateOp,
+)
+
+__all__ = [
+    "TravelRequest",
+    "POI",
+    "RouteLeg",
+    "ItineraryItem",
+    "ItineraryItemPatch",
+    "DayPlan",
+    "BudgetBreakdown",
+    "Itinerary",
+    "TaskAccepted",
+    "SSEEvent",
+    "AddOp",
+    "RemoveOp",
+    "MoveOp",
+    "UpdateOp",
+    "EditOperation",
+    "ItineraryPatch",
+    "RecalculateRequest",
+    "PoiSearchResponse",
+    "ConfigResponse",
+    "ShareResponse",
+    "ItinerarySummary",
+    "FavoriteRequest",
+    "ClaimRequest",
+    "ClaimResponse",
+    "CollabRole",
+    "CollabInviteResponse",
+    "CollabInviteInfo",
+    "CollabJoinResponse",
+    "CollaboratorEntry",
+    "CollaboratorListResponse",
+    "TicketPriceSnapshot",
+    "TicketPriceResponse",
+    "HealthResponse",
+]
